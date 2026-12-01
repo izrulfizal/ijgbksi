@@ -201,7 +201,7 @@ export default function Page() {
               </p>
               <div className="actions">
                 <a className="primary" href="#about">
-                  Explore the journal ↘
+                  Explore the journal
                 </a>
                 <a className="secondary" href="#submit">
                   Submission information
