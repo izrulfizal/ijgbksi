@@ -323,30 +323,97 @@ export default function Page() {
           <p className="eyebrow">04 / THE PEOPLE BEHIND THE JOURNAL</p>
           <h2>Meet the minds.</h2>
           <p>Editorial leadership and multidisciplinary reviewer teams.</p>
-          <div className="leadership">
-            {[
-              [
-                "Institutional Chair",
-                "Dr Benedict Valentine Arulanandam PhD",
-                "",
-              ],
-              [
-                "Executive Editor & Architect",
-                "Dr Muhamad Izzuddin",
-                "dr.izzuddin@nilai.edu.my",
-              ],
-              ["Managing Editor", "Dr Tan Cheng Yoke", "drcytan@nilai.edu.my"],
-            ].map(([role, name, email], i) => (
-              <article className="person tile" key={role}>
-                <div className="avatar" aria-hidden="true">
-                  {["BV", "MI", "TY"][i]}
-                </div>
-                <small>{role}</small>
-                <h3>{name}</h3>
-                {email && <a href={"mailto:" + email}>{email}</a>}
-              </article>
-            ))}
+
+<div className="leadership">
+  {[
+    {
+      role: "Institutional Chair",
+      name: "Dr Benedict Valentine Arulanandam PhD",
+      initials: "BV",
+      email: "",
+    },
+    {
+      role: "Executive Editor & Architect",
+      name: "Dr Muhamad Izzuddin",
+      initials: "MI",
+      email: "dr.izzuddin@nilai.edu.my",
+    },
+    {
+      role: "Managing Editor",
+      name: "Dr Tan Cheng Yoke",
+      initials: "TY",
+      email: "drcytan@nilai.edu.my",
+    },
+    {
+      role: "Technical Expert",
+      name: "Mr. Izrulfizal Saufihamizal",
+      initials: "IF",
+      email: "izrulfizal@nilai.edu.my",
+    },
+  ].map((person, i) => (
+    <article
+      className="leadership-card"
+      key={person.role}
+      style={{ "--delay": `${i * 0.15}s` }}
+    >
+      <div className="person-decoration" aria-hidden="true" />
+
+      <div className="person-top">
+        <span className="person-index">
+          0{i + 1} /
+        </span>
+        <span className="person-sparkle" aria-hidden="true">
+          ✳
+        </span>
+      </div>
+
+      <div className="person-content">
+        <div className="avatar-wrapper">
+          <div className="avatar-ring" />
+          <div className="person-avatar" aria-hidden="true">
+            {person.initials}
           </div>
+        </div>
+
+        <span className="person-role">
+          {person.role}
+        </span>
+
+        <h3 className="person-name">
+          {person.name}
+        </h3>
+
+        <span className="person-affiliation">
+          Nilai University, Malaysia
+        </span>
+      </div>
+
+      <div className="person-footer">
+        {person.email ? (
+          <a
+            href={`mailto:${person.email}`}
+            className="person-contact"
+          >
+            <span aria-hidden="true">✉</span>
+            Contact
+            <span aria-hidden="true">↗</span>
+          </a>
+        ) : (
+          <span className="person-university">
+            Nilai University
+          </span>
+        )}
+      </div>
+    </article>
+  ))}
+</div>
+
+<div className="board-divider">
+  <span />
+  <p>Knowledge through collaboration</p>
+  <span />
+</div>
+
           <h3 className="subheading">Reviewer teams</h3>
           <div className="cards reviewers">
             {[

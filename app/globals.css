@@ -871,3 +871,437 @@ footer {
     transform: none;
   }
 }
+
+
+/* =========================================
+   EDITORIAL BOARD — LEADERSHIP
+========================================= */
+
+#board .leadership {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 40px;
+  align-items: stretch;
+}
+
+/* Profile card */
+
+.leadership-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 350px;
+  padding: 24px;
+  overflow: hidden;
+  background: #fcfbf7;
+  border: 1px solid rgba(38, 59, 53, 0.07);
+  border-radius: 26px;
+  transition:
+    transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.45s ease,
+    border-color 0.45s ease;
+}
+
+.leadership-card:hover {
+  transform: translateY(-10px);
+  border-color: rgba(101, 125, 69, 0.3);
+  box-shadow: 0 20px 45px rgba(38, 59, 53, 0.09);
+}
+
+/* Decorative gradient */
+
+.person-decoration {
+  position: absolute;
+  z-index: -1;
+  top: -80px;
+  right: -80px;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(201, 232, 142, 0.35),
+    transparent 70%
+  );
+  opacity: 0.5;
+  transition: transform 0.7s ease, opacity 0.7s ease;
+  pointer-events: none;
+}
+
+.leadership-card:hover .person-decoration {
+  transform: scale(2);
+  opacity: 1;
+}
+
+/* Card numbering */
+
+.person-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.person-index {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: #829075;
+}
+
+.person-sparkle {
+  color: #829075;
+  font-size: 20px;
+  animation: boardSpin 18s linear infinite;
+}
+
+/* Main profile content */
+
+.person-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px 0;
+}
+
+/* Animated avatar */
+
+.avatar-wrapper {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 112px;
+  height: 112px;
+  margin-bottom: 22px;
+  animation: boardFloat 5s ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+.person-avatar {
+  display: grid;
+  place-items: center;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: linear-gradient(
+    135deg,
+    #e9dfc5,
+    #c9dba8
+  );
+  color: #263b35;
+  font-family: Georgia, serif;
+  font-size: 30px;
+  font-weight: 500;
+  transition: transform 0.4s ease;
+}
+
+.avatar-ring {
+  position: absolute;
+  inset: 0;
+  border: 1px dashed rgba(101, 125, 69, 0.45);
+  border-radius: 50%;
+  animation: boardSpin 25s linear infinite;
+}
+
+.leadership-card:hover .person-avatar {
+  transform: scale(1.08);
+}
+
+.leadership-card:hover .avatar-ring {
+  border-color: #657d45;
+}
+
+/* Profile typography */
+
+.person-role {
+  display: inline-block;
+  padding: 6px 12px;
+  margin-bottom: 14px;
+  border-radius: 100px;
+  background: #e9eddd;
+  color: #526344;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  line-height: 1.5;
+}
+
+#board .person-name {
+  margin: 0 0 12px;
+  color: #263b35;
+  font-size: clamp(17px, 1.5vw, 23px);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.5px;
+}
+
+.person-affiliation {
+  color: #7a8476;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* Contact footer */
+
+.person-footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 44px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(38, 59, 53, 0.09);
+}
+
+.person-contact {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 18px;
+  border-radius: 100px;
+  background: #eef0e5;
+  color: #526344;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.person-contact:hover {
+  background: #263b35;
+  color: #fff;
+}
+
+.person-university {
+  color: #829075;
+  font-size: 12px;
+}
+
+/* =========================================
+   SECTION DIVIDER
+========================================= */
+
+.board-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin: 60px 0;
+}
+
+.board-divider span {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #b5c2a1
+  );
+}
+
+.board-divider span:last-child {
+  transform: rotate(180deg);
+}
+
+.board-divider p {
+  margin: 0;
+  color: #829075;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+/* =========================================
+   REVIEWER TEAMS
+========================================= */
+
+#board .reviewers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+#board .reviewers .tile {
+  position: relative;
+  padding: 30px;
+  border-radius: 24px;
+  border: 1px solid rgba(38, 59, 53, 0.07);
+  background: #fcfbf7;
+  overflow: hidden;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+#board .reviewers .tile:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(38, 59, 53, 0.07);
+}
+
+#board .reviewers .tile::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 30px;
+  width: 50px;
+  height: 3px;
+  background: #a5b68a;
+  border-radius: 0 0 4px 4px;
+}
+
+#board .reviewers h3 {
+  font-size: 21px;
+  line-height: 1.4;
+  margin: 14px 0 24px;
+}
+
+#board .reviewnames {
+  padding-top: 20px;
+  border-top: 1px solid rgba(38, 59, 53, 0.1);
+}
+
+#board .reviewnames small {
+  display: block;
+  margin-top: 18px;
+  margin-bottom: 6px;
+  color: #829075;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  font-weight: 600;
+}
+
+#board .reviewnames small:first-child {
+  margin-top: 0;
+}
+
+#board .reviewnames p {
+  margin: 5px 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes boardFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes boardSpin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes boardEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#board.visible .leadership-card {
+  animation: boardEntrance 0.7s ease both;
+  animation-delay: var(--delay, 0s);
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+/* Tablet and smaller laptops */
+
+@media (max-width: 1100px) {
+  #board .leadership {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .leadership-card {
+    min-height: 330px;
+  }
+
+  #board .person-name {
+    font-size: 21px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  #board .leadership,
+  #board .reviewers {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .leadership-card {
+    min-height: 310px;
+    padding: 22px;
+  }
+
+  .person-content {
+    padding: 20px 0;
+  }
+
+  #board .person-name {
+    font-size: 21px;
+  }
+
+  .board-divider {
+    margin: 40px 0;
+    gap: 12px;
+  }
+
+  .board-divider p {
+    max-width: 180px;
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  #board .reviewers .tile {
+    padding: 24px;
+  }
+
+  #board .reviewers h3 {
+    font-size: 19px;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  #board .leadership-card,
+  #board .avatar-wrapper,
+  #board .avatar-ring,
+  #board .person-sparkle {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  #board .leadership-card:hover,
+  #board .reviewers .tile:hover {
+    transform: none;
+  }
+}
+
